@@ -1,0 +1,156 @@
+:root {
+  --bg: #0b1020;
+  --bg-soft: #121933;
+  --card: #1b2448;
+  --text: #eff3ff;
+  --muted: #adc0ff;
+  --primary: #4f7cff;
+  --accent: #15d1c3;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.hero {
+  background: radial-gradient(circle at top right, #24357b 0%, #0b1020 55%);
+  padding: 1rem 2rem 4rem;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+a { color: var(--text); text-decoration: none; }
+a:hover { color: var(--accent); }
+
+.hero-content {
+  max-width: 900px;
+  margin: 3rem auto 0;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(79, 124, 255, 0.2);
+  border: 1px solid rgba(79, 124, 255, 0.5);
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.5rem; }
+h3 { font-size: 1.7rem; margin-top: 0; }
+
+.hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+.btn {
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  display: inline-block;
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: white;
+}
+
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.2rem;
+}
+
+.section.alt { background: var(--bg-soft); }
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.cards-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.cards-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+.card {
+  background: var(--card);
+  border: 1px solid rgba(173, 192, 255, 0.2);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.price {
+  font-size: 2rem;
+  margin: 0.2rem 0;
+  color: var(--accent);
+}
+
+.note, .small, .form-message { color: var(--muted); }
+
+.rdv-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.8rem;
+}
+
+.rdv-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.95rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  background: #0f1630;
+  color: var(--text);
+  border: 1px solid #2f3e72;
+  border-radius: 8px;
+  padding: 0.6rem;
+}
+
+.rdv-form button, .rdv-form .form-message {
+  grid-column: 1 / -1;
+}
+
+.filters {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+th, td {
+  padding: 0.6rem;
+  border-bottom: 1px solid #2a3460;
+  text-align: left;
+}
+
+footer {
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted);
+}

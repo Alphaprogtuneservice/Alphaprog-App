@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALPHAPROG / Reprogrammation Moteur</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero" id="top">
+    <nav class="nav">
+      <h1>ALPHAPROG Performance</h1>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#tarifs">Tarifs</a></li>
+        <li><a href="#rdv">Rendez-vous</a></li>
+        <li><a href="#vehicules">Véhicules</a></li>
+        <li><a href="#outils">Outils ECU</a></li>
+        <li><a href="#calculateurs">Calculateurs</a></li>
+      </ul>
+    </nav>
+    <div class="hero-content">
+      <p class="badge">Spécialiste Stage 1 / Stage 2 / E85 / DPF-EGR-Off (usage piste)</p>
+      <h2>Reprogrammation moteur complète, fiable et transparente</h2>
+      <p>
+        Diagnostic initial, sauvegarde cartographie d'origine, optimisation sur mesure,
+        support post-intervention et suivi des performances.
+      </p>
+      <div class="hero-actions">
+        <a href="#rdv" class="btn primary">Prendre rendez-vous</a>
+        <a href="#tarifs" class="btn">Voir les tarifs</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="services" class="section">
+      <h3>Nos prestations</h3>
+      <div class="grid cards-4">
+        <article class="card">
+          <h4>Stage 1</h4>
+          <p>Optimisation sans modification mécanique, gain couple/puissance et consommation maîtrisée.</p>
+        </article>
+        <article class="card">
+          <h4>Stage 2 / Stage 3</h4>
+          <p>Cartographies adaptées après upgrades admission, échangeur, ligne, turbo ou injecteurs.</p>
+        </article>
+        <article class="card">
+          <h4>FlexFuel E85</h4>
+          <p>Calibration dédiée SP98/E85 avec démarrage à froid optimisé et stratégies de protection moteur.</p>
+        </article>
+        <article class="card">
+          <h4>Boîte auto (TCU)</h4>
+          <p>Reprogrammation DSG, ZF, DCT : vitesse de passage, limite couple, launch control selon compatibilité.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tarifs" class="section alt">
+      <h3>Tarifs indicatifs</h3>
+      <div class="grid cards-4">
+        <article class="card pricing">
+          <h4>Diagnostic ECU</h4>
+          <p class="price">79€</p>
+          <ul>
+            <li>Lecture défauts</li>
+            <li>Contrôle log turbo/injection</li>
+            <li>Rapport PDF</li>
+          </ul>
+        </article>
+        <article class="card pricing">
+          <h4>Stage 1</h4>
+          <p class="price">390€</p>
+          <ul>
+            <li>Sauvegarde fichier origine</li>
+            <li>Passage banc virtuel</li>
+            <li>Garantie logicielle 5 ans</li>
+          </ul>
+        </article>
+        <article class="card pricing">
+          <h4>Stage 2</h4>
+          <p class="price">590€</p>
+          <ul>
+            <li>Calibration sur setup</li>
+            <li>Pop & bang configuré</li>
+            <li>Logs post-réglage</li>
+          </ul>
+        </article>
+        <article class="card pricing">
+          <h4>E85 FlexFuel</h4>
+          <p class="price">690€</p>
+          <ul>
+            <li>Carto dual-fuel</li>
+            <li>Capteur ethanol (option)</li>
+            <li>Ajustement démarrage froid</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note">Les prix peuvent varier selon protocole (OBD/Bench/Boot), type d'ECU et génération du véhicule.</p>
+    </section>
+
+    <section id="rdv" class="section">
+      <h3>Prise de rendez-vous</h3>
+      <form class="rdv-form" id="rdvForm">
+        <label>Nom complet<input required type="text" name="nom" /></label>
+        <label>Email<input required type="email" name="email" /></label>
+        <label>Téléphone<input required type="tel" name="tel" /></label>
+        <label>Marque
+          <select name="marque" id="brandSelect" required>
+            <option value="">Sélectionner</option>
+          </select>
+        </label>
+        <label>Modèle
+          <select name="modele" id="modelSelect" required>
+            <option value="">Sélectionner la marque d'abord</option>
+          </select>
+        </label>
+        <label>Motorisation<input required type="text" name="motorisation" placeholder="Ex: 2.0 TDI 150" /></label>
+        <label>Date souhaitée<input required type="date" name="date" /></label>
+        <label>Service demandé
+          <select name="service" required>
+            <option>Stage 1</option>
+            <option>Stage 2</option>
+            <option>E85 FlexFuel</option>
+            <option>TCU</option>
+            <option>Diagnostic</option>
+          </select>
+        </label>
+        <label>Message
+          <textarea name="message" rows="4" placeholder="Vos besoins, pièces montées, objectifs..."></textarea>
+        </label>
+        <button class="btn primary" type="submit">Envoyer la demande</button>
+        <p id="formMessage" class="form-message"></p>
+      </form>
+    </section>
+
+    <section id="vehicules" class="section alt">
+      <h3>Base véhicules & compatibilité</h3>
+      <p>Filtrez par marque/modèle pour afficher l'ECU, le protocole de lecture/écriture et les gains estimés.</p>
+      <div class="filters">
+        <select id="filterBrand"><option value="all">Toutes les marques</option></select>
+        <input id="filterModel" type="text" placeholder="Rechercher un modèle" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Marque</th>
+              <th>Modèle</th>
+              <th>Moteur</th>
+              <th>ECU</th>
+              <th>Protocole</th>
+              <th>Origine</th>
+              <th>Après reprog</th>
+            </tr>
+          </thead>
+          <tbody id="vehicleTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="outils" class="section">
+      <h3>Outils lecture/écriture ECU</h3>
+      <div class="grid cards-3">
+        <article class="card">
+          <h4>OBD</h4>
+          <p>Intervention rapide via prise diagnostic pour les ECU déverrouillables sans ouverture.</p>
+          <p class="small">Exemples: Alientech KESS3, Autotuner, CMDFlash.</p>
+        </article>
+        <article class="card">
+          <h4>Bench</h4>
+          <p>Connexion directe sur broches ECU hors véhicule pour plus de compatibilité et sécurité.</p>
+          <p class="small">Exemples: KTAG/KESS3 Bench, Flex, PCMFlash modules dédiés.</p>
+        </article>
+        <article class="card">
+          <h4>Boot / BDM / JTAG</h4>
+          <p>Mode recovery et accès bas niveau pour calculateurs verrouillés ou nécessitant un débridage initial.</p>
+          <p class="small">Exemples: FoxFlash, Trasdata, BitBox, outils BDM100 selon générations.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="calculateurs" class="section alt">
+      <h3>Catalogue calculateurs (ECU/TCU)</h3>
+      <div id="ecuGrid" class="grid cards-4"></div>
+      <p class="note">Catalogue évolutif: ajoutez vos fichiers DAMOS/A2L et définitions protocoles pour enrichir la base.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 ALPHAPROG Performance — Atelier spécialisé reprogrammation moteur.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
